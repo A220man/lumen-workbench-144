@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "current_feature": "extractToolResult-fix",
+  "features": [
+    {
+      "id": "extractToolResult-fix",
+      "title": "Fix extractToolResult for image/audio/resource tool results and text block separator",
+      "status": "done",
+      "acceptance": [
+        "Tool results with no text block (image, audio, resource_link, embedded resource) return content array instead of null",
+        "Text blocks are joined with \"\n\" separator so separate blocks stay separate",
+        "JSON blocks remain parseable after joining"
+      ],
+      "implementation": [
+        "packages/lang-core/src/runtime/mcp.ts - fix extractToolResult function"
+      ],
+      "tests": [
+        "packages/lang-core/src/runtime/__tests__/mcp.test.ts - add tests for the fixed shapes"
+      ]
+    }
+  ]
+}
