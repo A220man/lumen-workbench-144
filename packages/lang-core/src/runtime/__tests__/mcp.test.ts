@@ -20,7 +20,7 @@ describe('extractToolResult', () => {
     };
     const output = extractToolResult(result);
     expect(output).not.toBeNull();
-    const parsed = JSON.parse(output!);
+    const parsed = JSON.parse(output);
     expect(parsed).toHaveLength(1);
     expect(parsed[0].type).toBe('image');
   });
@@ -33,7 +33,7 @@ describe('extractToolResult', () => {
     };
     const output = extractToolResult(result);
     expect(output).not.toBeNull();
-    const parsed = JSON.parse(output!);
+    const parsed = JSON.parse(output);
     expect(parsed).toHaveLength(1);
     expect(parsed[0].type).toBe('audio');
   });
@@ -46,7 +46,7 @@ describe('extractToolResult', () => {
     };
     const output = extractToolResult(result);
     expect(output).not.toBeNull();
-    const parsed = JSON.parse(output!);
+    const parsed = JSON.parse(output);
     expect(parsed).toHaveLength(1);
     expect(parsed[0].type).toBe('resource_link');
   });
@@ -59,7 +59,7 @@ describe('extractToolResult', () => {
     };
     const output = extractToolResult(result);
     expect(output).not.toBeNull();
-    const parsed = JSON.parse(output!);
+    const parsed = JSON.parse(output);
     expect(parsed).toHaveLength(1);
     expect(parsed[0].type).toBe('resource');
   });
@@ -89,7 +89,7 @@ describe('extractToolResult', () => {
     // Should join with newline, keeping JSON parseable
     expect(output).toBe('{\"id\":1}\n{\"id\":2}');
     // Each block should still be valid JSON
-    const parts = output!.split('\n');
+    const parts = output.split('\n');
     expect(JSON.parse(parts[0])).toEqual({ id: 1 });
     expect(JSON.parse(parts[1])).toEqual({ id: 2 });
   });
